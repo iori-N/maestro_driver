@@ -14,7 +14,7 @@ Pololu Maestro サーボコントローラ用の ROS2 ブリッジノードで�
 
 ```bash
 cd ~/ros2_ws/src
-git clone <repository_url> maestro_driver
+git clone https://github.com/iori-N/maestro_driver.git maestro_driver
 cd ~/ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --packages-select maestro_driver
@@ -22,6 +22,10 @@ source install/setup.bash
 ```
 
 ## 使い方
+
+### 達古武湖版の接続確認
+
+`ros2 launch maestro_driver maestro_driver.launch.py` の既定値は左パドル（ch1）が出力0、右パドル（ch2）が出力1。知床版と逆になるため、推進用電源を切り、配線と起動引数を照合する。以下の直接起動では launch の設定は読み込まれない。
 
 ### 基本起動
 
